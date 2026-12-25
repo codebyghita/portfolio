@@ -3,6 +3,7 @@
 @theme inline {
   --font-sans: var(--font-geist-sans);
   --font-mono: var(--font-geist-mono);
+  --font-serif: var(--font-serif);
 }
 
 html {
@@ -10,7 +11,7 @@ html {
 }
 
 body {
-  background: #0B0B0F;
+  background: #09090B;
   color: #FFFFFF;
   font-family: var(--font-geist-sans), sans-serif;
 }

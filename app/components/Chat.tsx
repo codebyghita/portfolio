@@ -6,7 +6,7 @@ type Lang = "en" | "fr";
 
 const CHAT_COPY = {
   en: {
-    status: "Ghita's AI Assistant · online",
+    status: "AI Assistant · online",
     welcome:
       "Hi! Ask me anything about Ghita Essafi—her projects, her stack, or her availability.",
     suggestions: [
@@ -26,7 +26,7 @@ const CHAT_COPY = {
     },
   },
   fr: {
-    status: "Assistant IA de Ghita · en ligne",
+    status: "Assistant IA · en ligne",
     welcome:
       "Bonjour ! Posez-moi vos questions sur Ghita Essafi : ses projets, ses compétences ou sa disponibilité.",
     suggestions: [
@@ -114,23 +114,23 @@ export default function Chat({ lang = "en" }: { lang?: Lang }) {
   }
 
   return (
-    <div className="overflow-hidden rounded-3xl border border-pink-300/20 bg-[#16121A]/90 shadow-[0_0_40px_rgba(244,114,182,0.08)]">
+    <div className="flex h-full flex-col justify-between overflow-hidden rounded-2xl border border-[#27272A] bg-[#111114]">
       {/* Window header */}
-      <div className="flex items-center justify-between border-b border-pink-300/15 px-6 py-4">
-        <div className="flex items-center gap-2">
-          <span className="h-3 w-3 rounded-full bg-[#E11D48]" />
-          <span className="h-3 w-3 rounded-full bg-[#F472B6]" />
-          <span className="h-3 w-3 rounded-full bg-[#FBCFE8]" />
+      <div className="flex items-center justify-between border-b border-[#27272A] px-4 py-3">
+        <div className="flex items-center gap-1.5">
+          <span className="h-2.5 w-2.5 rounded-full bg-[#E11D48]" />
+          <span className="h-2.5 w-2.5 rounded-full bg-[#FBCFE8]" />
+          <span className="h-2.5 w-2.5 rounded-full bg-[#27272A]" />
         </div>
-        <span className="inline-flex items-center gap-2 text-xs font-medium text-pink-200/80">
-          <span className="h-2 w-2 rounded-full bg-[#34D399]" />
+        <span className="inline-flex items-center gap-2 font-mono text-xs text-zinc-400">
+          <span className="h-1.5 w-1.5 rounded-full bg-[#34D399]" />
           {t.status}
         </span>
       </div>
 
       {/* Messages area */}
-      <div className="max-h-[380px] space-y-4 overflow-y-auto p-6">
-        <div className="w-fit max-w-[85%] rounded-2xl rounded-tl-sm border border-pink-300/15 bg-[#1F1926] px-4 py-3 text-sm leading-relaxed text-pink-50">
+      <div className="flex-1 space-y-3 overflow-y-auto p-4 sm:p-5 max-h-[280px]">
+        <div className="w-fit max-w-[88%] rounded-2xl rounded-tl-sm border border-[#27272A] bg-[#18181B] px-3.5 py-2.5 text-sm leading-relaxed text-zinc-100">
           {t.welcome}
         </div>
 
@@ -139,8 +139,8 @@ export default function Chat({ lang = "en" }: { lang?: Lang }) {
             key={i}
             className={
               m.role === "user"
-                ? "ml-auto w-fit max-w-[85%] rounded-2xl rounded-tr-sm bg-gradient-to-r from-[#E11D48] to-[#F472B6] px-4 py-3 text-sm leading-relaxed text-white shadow-sm"
-                : "w-fit max-w-[85%] rounded-2xl rounded-tl-sm border border-pink-300/15 bg-[#1F1926] px-4 py-3 text-sm leading-relaxed text-pink-50"
+                ? "ml-auto w-fit max-w-[88%] rounded-2xl rounded-tr-sm bg-[#E11D48] px-3.5 py-2.5 text-sm leading-relaxed text-white"
+                : "w-fit max-w-[88%] rounded-2xl rounded-tl-sm border border-[#27272A] bg-[#18181B] px-3.5 py-2.5 text-sm leading-relaxed text-zinc-100"
             }
           >
             {m.text}
@@ -148,29 +148,29 @@ export default function Chat({ lang = "en" }: { lang?: Lang }) {
         ))}
 
         {loading && (
-          <div className="w-fit rounded-2xl rounded-tl-sm border border-pink-300/15 bg-[#1F1926] px-4 py-3 text-xs text-pink-200/70">
+          <div className="w-fit rounded-2xl rounded-tl-sm border border-[#27272A] bg-[#18181B] px-3.5 py-2 font-mono text-xs text-[#FBCFE8]">
             {t.thinking}
           </div>
         )}
       </div>
 
       {/* Suggestions + input */}
-      <div className="space-y-3 border-t border-pink-300/15 bg-[#120E16]/60 p-4 sm:p-5">
-        <div className="flex flex-wrap gap-2">
+      <div className="space-y-2.5 border-t border-[#27272A] bg-[#0D0D10] p-3.5 sm:p-4">
+        <div className="flex flex-wrap gap-1.5">
           {t.suggestions.map((q) => (
             <button
               key={q}
               type="button"
               onClick={() => sendMessage(q)}
               disabled={loading}
-              className="rounded-full border border-pink-300/20 bg-[#1F1926] px-3.5 py-1.5 text-xs text-pink-200/90 transition-all duration-150 hover:border-[#F472B6] hover:bg-pink-500/10 hover:text-white disabled:opacity-50"
+              className="rounded-full border border-[#27272A] bg-[#18181B] px-3 py-1 text-xs text-zinc-300 transition-colors hover:border-[#FBCFE8]/60 hover:text-[#FBCFE8] disabled:opacity-50"
             >
               {q}
             </button>
           ))}
         </div>
 
-        <div className="flex gap-3">
+        <div className="flex gap-2">
           <input
             type="text"
             value={message}
@@ -179,13 +179,13 @@ export default function Chat({ lang = "en" }: { lang?: Lang }) {
               if (e.key === "Enter") sendMessage(message);
             }}
             placeholder={t.placeholder}
-            className="flex-1 rounded-2xl border border-pink-300/20 bg-[#0B0B0F] px-4 py-2.5 text-sm text-white placeholder:text-zinc-400 transition-colors duration-150 focus:border-[#F472B6] focus:outline-none"
+            className="flex-1 rounded-xl border border-[#27272A] bg-[#09090B] px-3.5 py-2 text-sm text-white placeholder:text-zinc-500 transition-colors focus:border-[#FBCFE8] focus:outline-none"
           />
           <button
             type="button"
             onClick={() => sendMessage(message)}
             disabled={loading || message.trim() === ""}
-            className="rounded-2xl bg-gradient-to-r from-[#E11D48] to-[#F472B6] px-5 py-2.5 text-sm font-medium text-white transition-opacity duration-150 hover:opacity-90 disabled:cursor-not-allowed disabled:opacity-40"
+            className="rounded-xl bg-[#E11D48] px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-[#be123c] disabled:cursor-not-allowed disabled:opacity-40"
           >
             {t.send}
           </button>

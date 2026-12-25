@@ -1,0 +1,429 @@
+<!DOCTYPE html><html lang="en" class="dark scroll-smooth"><head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Ghita Essafi — Full Stack Web Developer (Mobile)</title>
+  <script src="https://cdn.tailwindcss.com?plugins=forms,container-queries"></script>
+  <script id="tailwind-config">/** @type {import('tailwindcss').Config} */
+globalThis.tailwind = globalThis.tailwind || {};
+globalThis.tailwind.config = {
+  darkMode: 'class',
+  theme: {
+    extend: {
+      colors: {
+        'background': '#0B0B0F',
+        'on-background': '#FFFFFF',
+        'surface': '#15151C',
+        'on-surface': '#FFFFFF',
+        'surface-elevated': '#1B1B24',
+        'on-surface-variant': '#A1A1AA',
+        'outline': '#2A2A35',
+        'cherry-red': '#E11D48',
+        'on-cherry-red': '#FFFFFF',
+        'pink-accent': '#F472B6',
+        'on-pink-accent': '#0B0B0F',
+        'soft-pink': '#FBCFE8',
+        'on-soft-pink': '#0B0B0F',
+        'status-open': '#34D399',
+      },
+      borderRadius: {
+        'sm': '8px',
+        'md': '12px',
+        'lg': '16px',
+        'xl': '24px',
+        'full': '9999px',
+      },
+      spacing: {
+        'xs': '4px',
+        'sm': '8px',
+        'md': '16px',
+        'lg': '24px',
+        'xl': '32px',
+        '2xl': '48px',
+        '3xl': '64px',
+        'section': '96px',
+        'page-desktop': '160px',
+        'page-mobile': '24px',
+      },
+      fontFamily: {
+        'display': ['"Geist"', 'sans-serif'],
+        'headline': ['"Geist"', 'sans-serif'],
+        'title': ['"Geist"', 'sans-serif'],
+        'body': ['"Geist"', 'sans-serif'],
+        'label': ['"Geist Mono"', 'sans-serif'],
+      },
+      fontSize: {
+        'display-lg': ['56px', { lineHeight: '64px', letterSpacing: '-0.02em', fontWeight: '600' }],
+        'display-lg-mobile': ['36px', { lineHeight: '44px', letterSpacing: '-0.02em', fontWeight: '600' }],
+        'headline-lg': ['32px', { lineHeight: '40px', letterSpacing: '-0.015em', fontWeight: '600' }],
+        'title-lg': ['20px', { lineHeight: '28px', letterSpacing: '-0.01em', fontWeight: '600' }],
+        'body-lg': ['16px', { lineHeight: '26px', fontWeight: '400' }],
+        'body-md': ['14px', { lineHeight: '22px', fontWeight: '400' }],
+        'label-lg': ['14px', { lineHeight: '20px', fontWeight: '500' }],
+        'label-mono': ['14px', { lineHeight: '20px', fontWeight: '500' }],
+        'label-mono-sm': ['13px', { lineHeight: '18px', fontWeight: '400' }],
+      },
+      transitionDuration: {
+        'hover-glow': '180ms',
+        'state-change': '120ms',
+      },
+      transitionDelay: {
+        'hover-glow': '0ms',
+        'state-change': '0ms',
+      },
+      transitionTimingFunction: {
+        'hover-glow': 'ease-out',
+        'state-change': 'ease-out',
+      },
+    },
+  },
+};
+if (typeof module !== 'undefined') module.exports = globalThis.tailwind.config;
+</script>
+  <link href="https://fonts.googleapis.com/css2?family=Geist:wght@400;500;600&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Geist+Mono:wght@400;500&amp;display=swap" rel="stylesheet">
+  <link href="https://fonts.googleapis.com/css2?family=Material+Symbols+Outlined:wght,FILL@100..700,0..1&amp;display=block" rel="stylesheet">
+  <style>
+    .material-symbols-outlined { display: inline-block; width: 1em; height: 1em; line-height: 1 !important; box-sizing: content-box; overflow: hidden; white-space: nowrap; direction: ltr; vertical-align: middle; }
+    [hidden] { display: none !important; }
+    .nav-height { height: 72px; }
+    .portrait-frame-mobile { width: 100%; aspect-ratio: 9 / 11; }
+    .aspect-16-10 { aspect-ratio: 16 / 10; }
+    .pink-glow { box-shadow: 0 0 28px rgba(244, 114, 182, 0.25); }
+    .pink-glow-hover:hover { box-shadow: 0 0 24px rgba(244, 114, 182, 0.25); }
+    .pink-focus:focus { box-shadow: 0 0 18px rgba(244, 114, 182, 0.25); }
+  </style>
+</head>
+<body id="top" class="min-h-[884px] bg-background text-on-background font-body antialiased" data-stitch-vh="min-h-[884px]===min-h-screen">
+
+  <!-- 1. Sticky Navigation Bar (72px, Mobile Collapsed) -->
+  <header data-component-id="navigation-bar-mobile" data-component-type="navigation-bar" data-component-variant="mobile" class="sticky top-0 z-50 w-full nav-height border-b border-outline bg-background/95 px-page-mobile flex items-center justify-between">
+    <a href="#top" class="font-label text-label-mono text-on-background" data-design-text-token="label-mono">
+      ghita_essafi
+    </a>
+    <button id="mobile-menu-btn" data-component-id="button-icon" data-component-type="button" data-component-variant="icon" type="button" aria-label="Open navigation menu" aria-expanded="false" class="inline-flex items-center justify-center w-10 h-10 rounded-md border border-outline bg-surface text-on-surface transition-colors duration-state-change hover:border-pink-accent">
+      <span class="material-symbols-outlined text-title-lg" aria-hidden="true">menu</span>
+    </button>
+  </header>
+
+  <!-- Mobile Dropdown Menu (hidden by default) -->
+  <nav id="mobile-menu" hidden aria-label="Mobile navigation" class="border-b border-outline bg-surface px-page-mobile py-lg flex flex-col gap-md">
+    <a href="#projects" class="font-body text-body-lg text-on-surface" data-design-text-token="body-lg">projects</a>
+    <a href="#ask-me" class="font-body text-body-lg text-on-surface" data-design-text-token="body-lg">ask me</a>
+    <a href="#skills" class="font-body text-body-lg text-on-surface" data-design-text-token="body-lg">skills</a>
+    <a href="#contact" class="font-body text-body-lg text-on-surface" data-design-text-token="body-lg">contact</a>
+    <a href="#cv" class="inline-flex items-center justify-center px-md py-sm rounded-md bg-cherry-red text-on-cherry-red font-body text-label-lg self-start" data-design-text-token="label-lg">CV</a>
+  </nav>
+
+  <main class="px-page-mobile pt-xl pb-2xl flex flex-col gap-section">
+
+    <!-- 2. Hero (Stacked on Mobile) -->
+    <section aria-labelledby="hero-heading" class="flex flex-col gap-xl">
+      <div class="flex flex-col items-start gap-md">
+        <div class="inline-flex items-center gap-sm">
+          <span class="font-label text-label-mono text-pink-accent" data-design-text-token="label-mono">&gt; hello, world</span>
+          <span class="material-symbols-outlined text-body-lg text-pink-accent" aria-hidden="true">auto_awesome</span>
+        </div>
+
+        <div class="flex flex-col gap-xs">
+          <h1 id="hero-heading" class="font-headline text-display-lg-mobile text-on-background text-balance" data-design-text-token="display-lg-mobile">
+            Ghita Essafi
+          </h1>
+          <p class="font-headline text-title-lg text-soft-pink" data-design-text-token="title-lg">
+            Full Stack Web Developer
+          </p>
+        </div>
+
+        <p class="font-body text-body-lg text-on-surface-variant text-pretty" data-design-text-token="body-lg">
+          I build web applications and AI-powered tools.
+        </p>
+
+        <div data-component-id="chip-availability" data-component-type="chip" data-component-variant="availability" class="inline-flex items-center gap-sm px-md py-sm rounded-full border border-outline bg-surface text-on-surface font-label text-label-mono-sm">
+          <span class="w-2 h-2 rounded-full bg-status-open shrink-0" aria-hidden="true"></span>
+          <span data-design-text-token="label-mono-sm">Open to work · Marrakech and remote</span>
+        </div>
+
+        <div class="flex flex-wrap items-center gap-md pt-sm w-full">
+          <a href="#cv" data-component-id="button-primary" data-component-type="button" data-component-variant="primary" class="inline-flex items-center justify-center gap-sm px-lg py-md rounded-md bg-cherry-red text-on-cherry-red font-body text-label-lg">
+            <span data-design-text-token="label-lg">Download CV</span>
+          </a>
+
+          <a href="#github" data-component-id="button-outline" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center gap-sm px-lg py-md rounded-md border border-pink-accent bg-transparent text-soft-pink font-body text-label-lg pink-glow-hover">
+            <span data-design-text-token="label-lg">GitHub</span>
+          </a>
+        </div>
+      </div>
+
+      <div class="portrait-frame-mobile rounded-xl border border-pink-accent bg-surface pink-glow flex flex-col items-center justify-center gap-md p-lg text-center">
+        <span class="material-symbols-outlined text-headline-lg text-pink-accent" aria-hidden="true">person</span>
+        <span class="font-label text-label-mono-sm text-on-surface-variant" data-design-text-token="label-mono-sm">Portrait placeholder · 360 × 440</span>
+      </div>
+    </section>
+
+    <!-- 3. // projects -->
+    <section id="projects" aria-labelledby="projects-heading" class="flex flex-col gap-lg">
+      <div data-component-id="section-title-default" data-component-type="section-title" data-component-variant="default" class="flex flex-col gap-sm">
+        <span class="font-label text-label-mono text-pink-accent" data-design-text-token="label-mono">// projects</span>
+        <h2 id="projects-heading" class="font-headline text-headline-lg text-on-background" data-design-text-token="headline-lg">Selected work</h2>
+      </div>
+
+      <div class="grid grid-cols-1 gap-lg">
+        <!-- Card 1: Portfolio AI chatbot -->
+        <article data-component-id="card-project-default" data-component-type="card" data-component-variant="outlined" class="flex flex-col rounded-lg border border-outline bg-surface overflow-hidden">
+          <div class="aspect-16-10 w-full bg-surface-elevated border-b border-outline flex flex-col items-center justify-center gap-sm p-lg text-center">
+            <span class="material-symbols-outlined text-headline-lg text-pink-accent" aria-hidden="true">smart_toy</span>
+            <span class="font-label text-label-mono-sm text-on-surface-variant" data-design-text-token="label-mono-sm">16:10 screenshot placeholder</span>
+          </div>
+          <div class="flex flex-col gap-md p-lg">
+            <div class="flex flex-col gap-sm">
+              <h3 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Portfolio AI chatbot</h3>
+              <p class="font-body text-body-lg text-on-surface-variant text-pretty" data-design-text-token="body-lg">
+                A chatbot that answers questions about me. It remembers the conversation and keeps the API key on the server.
+              </p>
+            </div>
+            <div class="flex flex-wrap items-center gap-sm">
+              <span class="inline-flex items-center px-md py-xs rounded-full border border-outline bg-background text-soft-pink font-label text-label-mono-sm" data-design-text-token="label-mono-sm">Next.js</span>
+              <span class="inline-flex items-center px-md py-xs rounded-full border border-outline bg-background text-soft-pink font-label text-label-mono-sm" data-design-text-token="label-mono-sm">React</span>
+              <span class="inline-flex items-center px-md py-xs rounded-full border border-outline bg-background text-soft-pink font-label text-label-mono-sm" data-design-text-token="label-mono-sm">TypeScript</span>
+              <span class="inline-flex items-center px-md py-xs rounded-full border border-outline bg-background text-soft-pink font-label text-label-mono-sm" data-design-text-token="label-mono-sm">Gemini API</span>
+            </div>
+            <div class="flex items-center gap-lg">
+              <a href="#live-chatbot" class="font-label text-label-mono text-pink-accent" data-design-text-token="label-mono">Live →</a>
+              <a href="#github-chatbot" class="font-label text-label-mono text-pink-accent" data-design-text-token="label-mono">GitHub →</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 2: Velya, WhatsApp AI agent -->
+        <article data-component-id="card-project-default" data-component-type="card" data-component-variant="outlined" class="flex flex-col rounded-lg border border-outline bg-surface overflow-hidden">
+          <div class="aspect-16-10 w-full bg-surface-elevated border-b border-outline flex flex-col items-center justify-center gap-sm p-lg text-center">
+            <span class="material-symbols-outlined text-headline-lg text-pink-accent" aria-hidden="true">chat_bubble</span>
+            <span class="font-label text-label-mono-sm text-on-surface-variant" data-design-text-token="label-mono-sm">16:10 screenshot placeholder</span>
+          </div>
+          <div class="flex flex-col gap-md p-lg">
+            <div class="flex flex-col gap-sm">
+              <h3 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Velya, WhatsApp AI agent</h3>
+              <p class="font-body text-body-lg text-on-surface-variant text-pretty" data-design-text-token="body-lg">
+                A conversational agent in production for QuestRides, automating customer support on WhatsApp Business, with replies in under 2 seconds.
+              </p>
+            </div>
+            <div class="flex flex-wrap items-center gap-sm">
+              <span class="inline-flex items-center px-md py-xs rounded-full border border-outline bg-background text-soft-pink font-label text-label-mono-sm" data-design-text-token="label-mono-sm">n8n</span>
+              <span class="inline-flex items-center px-md py-xs rounded-full border border-outline bg-background text-soft-pink font-label text-label-mono-sm" data-design-text-token="label-mono-sm">Meta Cloud API</span>
+              <span class="inline-flex items-center px-md py-xs rounded-full border border-outline bg-background text-soft-pink font-label text-label-mono-sm" data-design-text-token="label-mono-sm">OpenAI</span>
+              <span class="inline-flex items-center px-md py-xs rounded-full border border-outline bg-background text-soft-pink font-label text-label-mono-sm" data-design-text-token="label-mono-sm">webhooks</span>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 3: BLOOM Marrakech -->
+        <article data-component-id="card-project-default" data-component-type="card" data-component-variant="outlined" class="flex flex-col rounded-lg border border-outline bg-surface overflow-hidden">
+          <div class="aspect-16-10 w-full bg-surface-elevated border-b border-outline flex flex-col items-center justify-center gap-sm p-lg text-center">
+            <span class="material-symbols-outlined text-headline-lg text-pink-accent" aria-hidden="true">local_florist</span>
+            <span class="font-label text-label-mono-sm text-on-surface-variant" data-design-text-token="label-mono-sm">16:10 screenshot placeholder</span>
+          </div>
+          <div class="flex flex-col gap-md p-lg">
+            <div class="flex flex-col gap-sm">
+              <div class="flex flex-wrap items-center justify-between gap-sm">
+                <h3 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">BLOOM Marrakech</h3>
+                <span class="inline-flex items-center px-md py-xs rounded-full border border-pink-accent bg-background text-soft-pink font-label text-label-mono-sm" data-design-text-token="label-mono-sm">v1 · in progress</span>
+              </div>
+              <p class="font-body text-body-lg text-on-surface-variant text-pretty" data-design-text-token="body-lg">
+                Multilingual website (EN, FR, AR) for a floral studio, with a WhatsApp ordering flow.
+              </p>
+            </div>
+            <div class="flex items-center gap-lg">
+              <a href="#live-bloom" class="font-label text-label-mono text-pink-accent" data-design-text-token="label-mono">Live →</a>
+            </div>
+          </div>
+        </article>
+
+        <!-- Card 4: MoodTracker -->
+        <article data-component-id="card-project-default" data-component-type="card" data-component-variant="outlined" class="flex flex-col rounded-lg border border-outline bg-surface overflow-hidden">
+          <div class="aspect-16-10 w-full bg-surface-elevated border-b border-outline flex flex-col items-center justify-center gap-sm p-lg text-center">
+            <span class="material-symbols-outlined text-headline-lg text-pink-accent" aria-hidden="true">monitoring</span>
+            <span class="font-label text-label-mono-sm text-on-surface-variant" data-design-text-token="label-mono-sm">16:10 screenshot placeholder</span>
+          </div>
+          <div class="flex flex-col gap-md p-lg">
+            <div class="flex flex-col gap-sm">
+              <h3 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">MoodTracker</h3>
+              <p class="font-body text-body-lg text-on-surface-variant text-pretty" data-design-text-token="body-lg">
+                A mood tracking app with authentication, a stats dashboard and real-time chat.
+              </p>
+            </div>
+            <div class="flex flex-wrap items-center gap-sm">
+              <span class="inline-flex items-center px-md py-xs rounded-full border border-outline bg-background text-soft-pink font-label text-label-mono-sm" data-design-text-token="label-mono-sm">PHP</span>
+              <span class="inline-flex items-center px-md py-xs rounded-full border border-outline bg-background text-soft-pink font-label text-label-mono-sm" data-design-text-token="label-mono-sm">MySQL</span>
+              <span class="inline-flex items-center px-md py-xs rounded-full border border-outline bg-background text-soft-pink font-label text-label-mono-sm" data-design-text-token="label-mono-sm">JavaScript</span>
+            </div>
+            <div class="flex items-center gap-lg">
+              <a href="#github-moodtracker" class="font-label text-label-mono text-pink-accent" data-design-text-token="label-mono">GitHub →</a>
+            </div>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- 4. // ask_me -->
+    <section id="ask-me" aria-labelledby="ask-me-heading" class="flex flex-col gap-lg">
+      <div data-component-id="section-title-default" data-component-type="section-title" data-component-variant="default" class="flex flex-col gap-sm">
+        <span class="font-label text-label-mono text-pink-accent" data-design-text-token="label-mono">// ask_me</span>
+        <h2 id="ask-me-heading" class="font-headline text-headline-lg text-on-background" data-design-text-token="headline-lg">Ask my assistant</h2>
+      </div>
+
+      <div class="rounded-lg border border-outline bg-surface overflow-hidden">
+        <div class="flex items-center justify-between px-md py-md border-b border-outline bg-surface-elevated">
+          <div class="flex items-center gap-sm" aria-hidden="true">
+            <span class="w-2.5 h-2.5 rounded-full bg-cherry-red"></span>
+            <span class="w-2.5 h-2.5 rounded-full bg-pink-accent"></span>
+            <span class="w-2.5 h-2.5 rounded-full bg-soft-pink"></span>
+          </div>
+          <span class="font-label text-label-mono-sm text-on-surface-variant" data-design-text-token="label-mono-sm">assistant · online</span>
+        </div>
+
+        <div id="chat-messages-mobile" class="flex flex-col gap-md p-md">
+          <div data-component-id="chat-bubble-assistant" data-component-type="chat-bubble" data-component-variant="assistant" class="self-start max-w-[85%] px-md py-md rounded-md border border-outline bg-surface-elevated text-on-surface">
+            <p class="font-body text-body-lg text-pretty" data-design-text-token="body-lg">
+              Hi! Ask me anything about Ghita Essafi—her projects, her stack, or her availability.
+            </p>
+          </div>
+
+          <div data-component-id="chat-bubble-visitor" data-component-type="chat-bubble" data-component-variant="visitor" class="self-end max-w-[85%] px-md py-md rounded-md bg-cherry-red text-on-cherry-red">
+            <p class="font-body text-body-lg text-pretty" data-design-text-token="body-lg">
+              What did she build for QuestRides?
+            </p>
+          </div>
+
+          <div data-component-id="chat-bubble-assistant" data-component-type="chat-bubble" data-component-variant="assistant" class="self-start max-w-[85%] px-md py-md rounded-md border border-outline bg-surface-elevated text-on-surface">
+            <p class="font-body text-body-lg text-pretty" data-design-text-token="body-lg">
+              She built Velya, a conversational WhatsApp AI agent in production for QuestRides, with replies in under 2 seconds.
+            </p>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-md px-md pb-md pt-sm border-t border-outline">
+          <div class="flex flex-wrap items-center gap-sm pt-sm">
+            <button data-component-id="chip-action" data-component-type="chip" data-component-variant="suggestion" type="button" class="inline-flex items-center px-md py-sm rounded-full border border-outline bg-surface-elevated text-soft-pink font-label text-label-mono-sm">
+              <span data-design-text-token="label-mono-sm">Who is Ghita?</span>
+            </button>
+            <button data-component-id="chip-action" data-component-type="chip" data-component-variant="suggestion" type="button" class="inline-flex items-center px-md py-sm rounded-full border border-outline bg-surface-elevated text-soft-pink font-label text-label-mono-sm">
+              <span data-design-text-token="label-mono-sm">What did she build for QuestRides?</span>
+            </button>
+            <button data-component-id="chip-action" data-component-type="chip" data-component-variant="suggestion" type="button" class="inline-flex items-center px-md py-sm rounded-full border border-outline bg-surface-elevated text-soft-pink font-label text-label-mono-sm">
+              <span data-design-text-token="label-mono-sm">Is she open to work?</span>
+            </button>
+          </div>
+
+          <form class="flex items-center gap-sm">
+            <label data-component-id="input-field-text" data-component-type="input-field" data-component-variant="text" class="flex-1">
+              <span class="sr-only font-body text-label-lg" data-design-text-token="label-lg">Ask a question</span>
+              <input type="text" placeholder="Ask a question..." class="w-full px-md py-md rounded-md border border-outline bg-background text-on-surface placeholder:text-on-surface-variant font-body text-body-lg focus:outline-none focus-visible:ring-2 focus-visible:ring-pink-accent focus:border-pink-accent pink-focus">
+            </label>
+            <button data-component-id="button-primary" data-component-type="button" data-component-variant="primary" type="submit" class="inline-flex items-center justify-center px-md py-md rounded-md bg-cherry-red text-on-cherry-red font-body text-label-lg shrink-0">
+              <span data-design-text-token="label-lg">Send</span>
+            </button>
+          </form>
+        </div>
+      </div>
+    </section>
+
+    <!-- 5. // skills -->
+    <section id="skills" aria-labelledby="skills-heading" class="flex flex-col gap-lg">
+      <div data-component-id="section-title-default" data-component-type="section-title" data-component-variant="default" class="flex flex-col gap-sm">
+        <span class="font-label text-label-mono text-pink-accent" data-design-text-token="label-mono">// skills</span>
+        <h2 id="skills-heading" class="font-headline text-headline-lg text-on-background" data-design-text-token="headline-lg">Stack</h2>
+      </div>
+
+      <div class="flex flex-col gap-lg">
+        <div class="flex flex-col gap-sm">
+          <h3 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Frontend</h3>
+          <div class="flex flex-wrap gap-sm">
+            <span class="inline-flex items-center px-md py-xs rounded-full border border-outline bg-surface text-soft-pink font-label text-label-mono-sm" data-design-text-token="label-mono-sm">React</span>
+            <span class="inline-flex items-center px-md py-xs rounded-full border border-outline bg-surface text-soft-pink font-label text-label-mono-sm" data-design-text-token="label-mono-sm">Next.js</span>
+            <span class="inline-flex items-center px-md py-xs rounded-full border border-outline bg-surface text-soft-pink font-label text-label-mono-sm" data-design-text-token="label-mono-sm">Tailwind CSS</span>
+            <span class="inline-flex items-center px-md py-xs rounded-full border border-outline bg-surface text-soft-pink font-label text-label-mono-sm" data-design-text-token="label-mono-sm">JavaScript</span>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-sm">
+          <h3 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Backend</h3>
+          <div class="flex flex-wrap gap-sm">
+            <span class="inline-flex items-center px-md py-xs rounded-full border border-outline bg-surface text-soft-pink font-label text-label-mono-sm" data-design-text-token="label-mono-sm">Laravel</span>
+            <span class="inline-flex items-center px-md py-xs rounded-full border border-outline bg-surface text-soft-pink font-label text-label-mono-sm" data-design-text-token="label-mono-sm">PHP</span>
+            <span class="inline-flex items-center px-md py-xs rounded-full border border-outline bg-surface text-soft-pink font-label text-label-mono-sm" data-design-text-token="label-mono-sm">MySQL</span>
+            <span class="inline-flex items-center px-md py-xs rounded-full border border-outline bg-surface text-soft-pink font-label text-label-mono-sm" data-design-text-token="label-mono-sm">REST APIs</span>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-sm">
+          <h3 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">AI and automation</h3>
+          <div class="flex flex-wrap gap-sm">
+            <span class="inline-flex items-center px-md py-xs rounded-full border border-outline bg-surface text-soft-pink font-label text-label-mono-sm" data-design-text-token="label-mono-sm">n8n</span>
+            <span class="inline-flex items-center px-md py-xs rounded-full border border-outline bg-surface text-soft-pink font-label text-label-mono-sm" data-design-text-token="label-mono-sm">OpenAI API</span>
+            <span class="inline-flex items-center px-md py-xs rounded-full border border-outline bg-surface text-soft-pink font-label text-label-mono-sm" data-design-text-token="label-mono-sm">Gemini API</span>
+            <span class="inline-flex items-center px-md py-xs rounded-full border border-outline bg-surface text-soft-pink font-label text-label-mono-sm" data-design-text-token="label-mono-sm">webhooks</span>
+          </div>
+        </div>
+
+        <div class="flex flex-col gap-sm">
+          <h3 class="font-headline text-title-lg text-on-surface" data-design-text-token="title-lg">Tools</h3>
+          <div class="flex flex-wrap gap-sm">
+            <span class="inline-flex items-center px-md py-xs rounded-full border border-outline bg-surface text-soft-pink font-label text-label-mono-sm" data-design-text-token="label-mono-sm">Git</span>
+            <span class="inline-flex items-center px-md py-xs rounded-full border border-outline bg-surface text-soft-pink font-label text-label-mono-sm" data-design-text-token="label-mono-sm">GitHub</span>
+            <span class="inline-flex items-center px-md py-xs rounded-full border border-outline bg-surface text-soft-pink font-label text-label-mono-sm" data-design-text-token="label-mono-sm">Agile</span>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- 6. // contact -->
+    <section id="contact" aria-labelledby="contact-heading" class="flex flex-col gap-lg">
+      <div class="flex flex-col gap-sm">
+        <span class="font-label text-label-mono text-pink-accent" data-design-text-token="label-mono">// contact</span>
+        <h2 id="contact-heading" class="font-headline text-display-lg-mobile text-on-background text-balance" data-design-text-token="display-lg-mobile">
+          Let&#39;s work together.
+        </h2>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-md">
+        <a href="mailto:hello@ghitaessafi.dev" data-component-id="button-outline" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center px-lg py-md rounded-md border border-pink-accent bg-transparent text-soft-pink font-body text-label-lg">
+          <span data-design-text-token="label-lg">Email</span>
+        </a>
+        <a href="#linkedin" data-component-id="button-outline" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center px-lg py-md rounded-md border border-pink-accent bg-transparent text-soft-pink font-body text-label-lg">
+          <span data-design-text-token="label-lg">LinkedIn</span>
+        </a>
+        <a href="#github" data-component-id="button-outline" data-component-type="button" data-component-variant="secondary" class="inline-flex items-center justify-center px-lg py-md rounded-md border border-pink-accent bg-transparent text-soft-pink font-body text-label-lg">
+          <span data-design-text-token="label-lg">GitHub</span>
+        </a>
+      </div>
+    </section>
+
+  </main>
+
+  <footer class="px-page-mobile py-xl border-t border-outline">
+    <p class="font-label text-label-mono-sm text-on-surface-variant" data-design-text-token="label-mono-sm">
+      © 2026 Ghita Essafi · Marrakech
+    </p>
+  </footer>
+
+  <script>
+    (function () {
+      var btn = document.getElementById("mobile-menu-btn");
+      var menu = document.getElementById("mobile-menu");
+      if (btn && menu) {
+        btn.addEventListener("click", function () {
+          var isHidden = menu.hasAttribute("hidden");
+          if (isHidden) {
+            menu.removeAttribute("hidden");
+            btn.setAttribute("aria-expanded", "true");
+          } else {
+            menu.setAttribute("hidden", "");
+            btn.setAttribute("aria-expanded", "false");
+          }
+        });
+      }
+    })();
+  </script>
+
+
+
+</body></html>

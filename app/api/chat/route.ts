@@ -92,7 +92,20 @@ export async function POST(request:Request){
 
     }catch(error){
         console.error(error);
-        return Response.json({error:String(error)}, {status:500});
+        const msg = String(error);
+        if (
+            error instanceof TypeError ||
+            msg.includes("fetch failed") ||
+            msg.includes("ECONNRESET") ||
+            msg.includes("ETIMEDOUT") ||
+            msg.includes("ENOTFOUND")
+        ) {
+            return Response.json({ error: "NETWORK_ERROR" }, { status: 503 });
+        }
+        if (msg.includes("429") || msg.includes("RESOURCE_EXHAUSTED")) {
+            return Response.json({ error: "RATE_LIMIT" }, { status: 429 });
+        }
+        return Response.json({error: "SERVER_ERROR"}, {status:500});
     
     }
 

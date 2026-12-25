@@ -1,5 +1,5 @@
 "use client";
-import { useState } from "react";
+import { useEffect, useState } from "react";
 import Image from "next/image";
 import Chat from "./Chat";
 
@@ -112,7 +112,7 @@ const CONTENT: Record<
             "Designing & building a multilingual (EN/FR/AR) luxury floral platform with WhatsApp ordering.",
         },
         {
-          role: "Technicien Spécialisé · Full Stack Web",
+          role: "Full Stack Web Development Diploma",
           place: "OFPPT · 2024 – 2026",
           detail:
             "Graduated in Full Stack Web Development + GITEX Africa, DevFest Marrakech & AI Day participant.",
@@ -371,7 +371,7 @@ const CONTENT: Record<
     },
     skills: {
       eyebrow: "Compétences",
-      heading: "Stack & Savoir-faire",
+      heading: "Stack & Compétences",
       groups: [
         {
           category: "Frontend",
@@ -490,7 +490,12 @@ function ProjectPreview({
 export default function Portfolio() {
   const [lang, setLang] = useState<Lang>("en");
   const [copied, setCopied] = useState(false);
+  const [menuOpen, setMenuOpen] = useState(false);
   const t = CONTENT[lang];
+
+  useEffect(() => {
+    document.documentElement.lang = lang;
+  }, [lang]);
 
   function handleCopyEmail() {
     navigator.clipboard.writeText("ghitaessafi550@gmail.com");
@@ -499,10 +504,10 @@ export default function Portfolio() {
   }
 
   return (
-    <div className="min-h-screen bg-[#09090B] text-white">
+    <div className="min-h-screen overflow-x-hidden bg-[#09090B] text-white">
       {/* Navbar */}
       <header className="sticky top-0 z-20 border-b border-[#27272A]/80 bg-[#09090B]/90 backdrop-blur-md">
-        <div className="mx-auto flex max-w-[1120px] items-center justify-between px-5 py-3.5 sm:px-6">
+        <div className="mx-auto flex max-w-[1120px] items-center justify-between px-4 py-3.5 sm:px-6">
           <a
             href="#"
             translate="no"
@@ -512,40 +517,60 @@ export default function Portfolio() {
             Ghita Essafi
           </a>
 
-          <nav className="flex items-center gap-4 sm:gap-6">
+          <nav className="flex items-center gap-2.5 sm:gap-6">
             <a
               href="#ask-me"
-              className="text-xs text-zinc-400 transition-colors hover:text-[#FBCFE8] sm:text-sm"
+              className="hidden text-sm text-zinc-400 transition-colors hover:text-[#FBCFE8] md:inline"
             >
               {t.nav.askMe}
             </a>
             <a
               href="#projects"
-              className="hidden text-sm text-zinc-400 transition-colors hover:text-[#FBCFE8] sm:inline"
+              className="hidden text-sm text-zinc-400 transition-colors hover:text-[#FBCFE8] md:inline"
             >
               {t.nav.projects}
             </a>
             <a
               href="#skills"
-              className="hidden text-sm text-zinc-400 transition-colors hover:text-[#FBCFE8] sm:inline"
+              className="hidden text-sm text-zinc-400 transition-colors hover:text-[#FBCFE8] md:inline"
             >
               {t.nav.skills}
             </a>
             <a
               href="#contact"
-              className="hidden text-sm text-zinc-400 transition-colors hover:text-[#FBCFE8] sm:inline"
+              className="hidden text-sm text-zinc-400 transition-colors hover:text-[#FBCFE8] md:inline"
             >
               {t.nav.contact}
             </a>
 
-            <button
-              type="button"
-              onClick={() => setLang(lang === "en" ? "fr" : "en")}
-              className="rounded-full border border-[#27272A] bg-[#111114] px-2.5 py-1 font-mono text-xs text-[#FBCFE8] transition-colors hover:border-[#FBCFE8]"
-              aria-label="Switch language"
+            {/* Clear EN | FR toggle */}
+            <div
+              translate="no"
+              className="notranslate flex items-center rounded-full border border-[#27272A] bg-[#111114] p-0.5 font-mono text-[11px]"
             >
-              {lang === "en" ? "FR" : "EN"}
-            </button>
+              <button
+                type="button"
+                onClick={() => setLang("en")}
+                className={`rounded-full px-2 py-0.5 transition-colors ${
+                  lang === "en"
+                    ? "bg-[#FBCFE8] font-semibold text-[#09090B]"
+                    : "text-zinc-400 hover:text-white"
+                }`}
+              >
+                EN
+              </button>
+              <button
+                type="button"
+                onClick={() => setLang("fr")}
+                className={`rounded-full px-2 py-0.5 transition-colors ${
+                  lang === "fr"
+                    ? "bg-[#FBCFE8] font-semibold text-[#09090B]"
+                    : "text-zinc-400 hover:text-white"
+                }`}
+              >
+                FR
+              </button>
+            </div>
 
             <a
               href="/cv-ghita.pdf"
@@ -555,8 +580,53 @@ export default function Portfolio() {
             >
               {t.nav.cv}
             </a>
+
+            <button
+              type="button"
+              onClick={() => setMenuOpen((prev) => !prev)}
+              aria-label="Toggle navigation menu"
+              className="rounded-lg border border-[#27272A] bg-[#111114] px-2 py-1 text-xs text-zinc-300 md:hidden"
+            >
+              {menuOpen ? "✕" : "☰"}
+            </button>
           </nav>
         </div>
+
+        {/* Mobile navigation drawer */}
+        {menuOpen && (
+          <div className="border-t border-[#27272A] bg-[#09090B] px-4 py-3 md:hidden">
+            <div className="flex flex-wrap gap-4 text-sm text-zinc-300">
+              <a
+                href="#ask-me"
+                onClick={() => setMenuOpen(false)}
+                className="hover:text-[#FBCFE8]"
+              >
+                {t.nav.askMe}
+              </a>
+              <a
+                href="#projects"
+                onClick={() => setMenuOpen(false)}
+                className="hover:text-[#FBCFE8]"
+              >
+                {t.nav.projects}
+              </a>
+              <a
+                href="#skills"
+                onClick={() => setMenuOpen(false)}
+                className="hover:text-[#FBCFE8]"
+              >
+                {t.nav.skills}
+              </a>
+              <a
+                href="#contact"
+                onClick={() => setMenuOpen(false)}
+                className="hover:text-[#FBCFE8]"
+              >
+                {t.nav.contact}
+              </a>
+            </div>
+          </div>
+        )}
       </header>
 
       <main className="mx-auto max-w-[1120px] space-y-12 px-5 py-8 sm:px-6 sm:py-10">
@@ -629,8 +699,8 @@ export default function Portfolio() {
 
         {/* Bento: Background + Side-by-side AI Assistant */}
         <section id="ask-me" className="grid grid-cols-1 gap-5 lg:grid-cols-12">
-          {/* Left column: Experience & Focus */}
-          <div className="flex flex-col gap-5 lg:col-span-5">
+          {/* Experience & Focus (2nd on mobile, 1st on desktop) */}
+          <div className="order-2 flex flex-col gap-5 lg:order-1 lg:col-span-5">
             <div className="flex-1 rounded-2xl border border-[#27272A] bg-[#111114] p-5">
               <h2 className="mb-4 flex items-center gap-2 text-sm font-semibold uppercase tracking-wider text-[#FBCFE8]">
                 <span className="h-1.5 w-1.5 rounded-full bg-[#E11D48]" />
@@ -671,8 +741,8 @@ export default function Portfolio() {
             </div>
           </div>
 
-          {/* Right column: Interactive AI Assistant */}
-          <div className="flex flex-col lg:col-span-7">
+          {/* Interactive AI Assistant (1st on mobile, 2nd on desktop) */}
+          <div className="order-1 flex flex-col lg:order-2 lg:col-span-7">
             <div className="mb-3 flex flex-wrap items-baseline justify-between gap-2">
               <h2 className="text-2xl font-semibold tracking-tight">
                 {t.bento.assistantHeading}{" "}

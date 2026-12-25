@@ -129,7 +129,7 @@ export default function Chat({ lang = "en" }: { lang?: Lang }) {
       </div>
 
       {/* Messages area */}
-      <div className="flex-1 space-y-3 overflow-y-auto p-4 sm:p-5 max-h-[280px]">
+      <div className="max-h-[280px] flex-1 space-y-3 overflow-y-auto p-4 sm:max-h-[320px] sm:p-5">
         <div className="w-fit max-w-[88%] rounded-2xl rounded-tl-sm border border-[#27272A] bg-[#18181B] px-3.5 py-2.5 text-sm leading-relaxed text-zinc-100">
           {t.welcome}
         </div>
@@ -179,13 +179,13 @@ export default function Chat({ lang = "en" }: { lang?: Lang }) {
               if (e.key === "Enter") sendMessage(message);
             }}
             placeholder={t.placeholder}
-            className="flex-1 rounded-xl border border-[#27272A] bg-[#09090B] px-3.5 py-2 text-sm text-white placeholder:text-zinc-500 transition-colors focus:border-[#FBCFE8] focus:outline-none"
+            className="min-w-0 flex-1 rounded-xl border border-[#27272A] bg-[#09090B] px-3.5 py-2 text-sm text-white placeholder:text-zinc-500 transition-colors focus:border-[#FBCFE8] focus:outline-none"
           />
           <button
             type="button"
             onClick={() => sendMessage(message)}
             disabled={loading || message.trim() === ""}
-            className="rounded-xl bg-[#E11D48] px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-[#be123c] disabled:cursor-not-allowed disabled:opacity-40"
+            className="shrink-0 rounded-xl bg-[#E11D48] px-4 py-2 text-sm font-medium text-white transition-colors hover:bg-[#be123c] disabled:cursor-not-allowed disabled:opacity-40"
           >
             {t.send}
           </button>

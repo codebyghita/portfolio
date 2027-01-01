@@ -22,6 +22,9 @@ const CHAT_COPY = {
       timeout: "Connection is too slow right now—please try again.",
       network: "Connection error—could not reach the server. Try again.",
       rateLimit: "Too many requests—wait a few seconds and try again.",
+      tooLong: "Please keep your message under 500 characters.",
+      tooManyMessages:
+        "Conversation limit reached—refresh the page to start a new chat.",
       server: "Server error—please try again in a moment.",
     },
   },
@@ -42,6 +45,9 @@ const CHAT_COPY = {
       timeout: "La connexion est trop lente pour le moment—veuillez réessayer.",
       network: "Problème de connexion—impossible de joindre le serveur.",
       rateLimit: "Trop de requêtes—attendez quelques secondes et réessayez.",
+      tooLong: "Veuillez limiter votre message à 500 caractères.",
+      tooManyMessages:
+        "Limite de conversation atteinte—actualisez la page pour recommencer.",
       server: "Erreur du serveur—veuillez réessayer dans un instant.",
     },
   },
@@ -87,6 +93,15 @@ export default function Chat({ lang = "en" }: { lang?: Lang }) {
         if (res.status === 503) {
           throw new Error("NETWORK_ERROR");
         }
+        if (res.status === 400) {
+          const errData = await res.json().catch(() => ({}));
+          if (errData.error === "MESSAGE_TOO_LONG") {
+            throw new Error("MESSAGE_TOO_LONG");
+          }
+          if (errData.error === "TOO_MANY_MESSAGES") {
+            throw new Error("TOO_MANY_MESSAGES");
+          }
+        }
         throw new Error("SERVER_ERROR");
       }
 
@@ -104,6 +119,16 @@ export default function Chat({ lang = "en" }: { lang?: Lang }) {
         errorText = t.errors.network;
       } else if (error instanceof Error && error.message === "RATE_LIMIT") {
         errorText = t.errors.rateLimit;
+      } else if (
+        error instanceof Error &&
+        error.message === "MESSAGE_TOO_LONG"
+      ) {
+        errorText = t.errors.tooLong;
+      } else if (
+        error instanceof Error &&
+        error.message === "TOO_MANY_MESSAGES"
+      ) {
+        errorText = t.errors.tooManyMessages;
       }
 
       setMessages([...newMessages, { role: "model", text: errorText }]);
@@ -173,6 +198,7 @@ export default function Chat({ lang = "en" }: { lang?: Lang }) {
         <div className="flex gap-2">
           <input
             type="text"
+            maxLength={500}
             value={message}
             onChange={(e) => setMessage(e.target.value)}
             onKeyDown={(e) => {

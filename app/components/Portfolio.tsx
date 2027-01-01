@@ -150,6 +150,7 @@ const CONTENT: Record<
             "/project/boquet-booking.png",
             "/project/bloom-riadbooking.png",
           ],
+          liveHref: "https://bloom-marrakech.bloommarrakech.workers.dev",
         },
         {
           title: "Just Marrakech",
@@ -186,9 +187,9 @@ const CONTENT: Record<
         },
         {
           title: "Guess the Meme — Reddit Hackathon",
-          subtitle: "International · Built in 8 days",
+          subtitle: "International · September 2025",
           description:
-            "Interactive multiplayer guessing game shipped on Reddit's developer platform with custom game state and responsive UI.",
+            "Built in 8 days for Reddit's international hackathon with React, Tailwind CSS and the Devvit SDK. The game was not completed in time, but I learned to build on a new platform SDK under a tight deadline.",
           tags: ["React", "Tailwind CSS", "Devvit SDK"],
           githubHref: "https://github.com/codebyghita/guess-game",
         },
@@ -325,6 +326,7 @@ const CONTENT: Record<
             "/project/boquet-booking.png",
             "/project/bloom-riadbooking.png",
           ],
+          liveHref: "https://bloom-marrakech.bloommarrakech.workers.dev",
         },
         {
           title: "Just Marrakech",
@@ -361,9 +363,9 @@ const CONTENT: Record<
         },
         {
           title: "Guess the Meme — Hackathon Reddit",
-          subtitle: "International · Réalisé en 8 jours",
+          subtitle: "International · Septembre 2025",
           description:
-            "Jeu multijoueur interactif déployé sur la plateforme développeur de Reddit avec gestion d'état et interface responsive.",
+            "Prototype développé en 8 jours pour le hackathon international de Reddit avec React, Tailwind CSS et le SDK Devvit. Le jeu n'a pas été terminé à temps, mais j'ai appris à construire sur le SDK d'une nouvelle plateforme sous contrainte de temps.",
           tags: ["React", "Tailwind CSS", "Devvit SDK"],
           githubHref: "https://github.com/codebyghita/guess-game",
         },
@@ -801,7 +803,12 @@ export default function Portfolio() {
 
                     <div className="flex items-center gap-3 text-xs font-medium text-[#FBCFE8]">
                       {project.liveHref && (
-                        <a href={project.liveHref} className="hover:underline">
+                        <a
+                          href={project.liveHref}
+                          target="_blank"
+                          rel="noopener noreferrer"
+                          className="hover:underline"
+                        >
                           {t.projects.live}
                         </a>
                       )}
